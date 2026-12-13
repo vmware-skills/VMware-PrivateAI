@@ -465,6 +465,20 @@ start rather than a missing feature.
 
 # Release Notes — vmware-privateai
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Test-only update on main: repeated SIGINT/SIGTERM must run logout once, finish cleanup and preserve the first signal's exit status.
+- No runtime feature or new package release this week. This does not add GPU, vGPU, DirectPath or PAIS acceptance evidence.
+
+### 中文
+
+- 主线仅补测试：连续 SIGINT/SIGTERM 必须只登出一次、完成清理，并保留第一个信号的退出状态。
+- 本周没有运行时功能变更或新包发布，也没有新增 GPU、vGPU、DirectPath 或 PAIS 验收证据。
+<!-- weekly-highlights:2026-12-07:end -->
+
 ## v1.0.1 — reclaiming `latest` on ClawHub
 
 **No functional change.** This release exists to fix a distribution defect, and
