@@ -2,6 +2,17 @@
 
 # VMware-PrivateAI
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Test-only update on main: repeated SIGINT/SIGTERM must run logout once, finish cleanup and preserve the first signal's exit status.
+- No runtime feature or new package release this week. This does not add GPU, vGPU, DirectPath or PAIS acceptance evidence.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Inspect GPU readiness and VMware Private AI resources before deployment.

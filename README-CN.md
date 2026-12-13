@@ -2,6 +2,17 @@
 
 # VMware-PrivateAI
 
+<!-- weekly-highlights:2026-12-07:start -->
+## 本周更新 — 2026 年 12 月 7–13 日
+
+以下区分截至本次更新时的主线改动与已发布内容。
+
+- 主线仅补测试：连续 SIGINT/SIGTERM 必须只登出一次、完成清理，并保留第一个信号的退出状态。
+- 本周没有运行时功能变更或新包发布，也没有新增 GPU、vGPU、DirectPath 或 PAIS 验收证据。
+
+详见[发布说明](RELEASE_NOTES.md)。
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 部署前，先检查 GPU 就绪情况与 VMware Private AI 资源。
