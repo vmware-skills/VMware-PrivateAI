@@ -4,6 +4,11 @@ Keep existing truncated/hint values and add next_offset. Requires vmware-policy>
 
 中文：保留旧 truncated/hint，只新增 next_offset。 依赖 vmware-policy>=1.26.0。工具名、参数、默认值和确认机制不变。
 
+## Unreleased
+
+- Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
+- 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
+
 ## v2.5.3 (2026-11-11) — Refuse unrecognized PAIS collection responses
 
 Malformed or unrecognized PAIS collection bodies and non-object rows raise an authored PaisError instead of being reported as a measured empty inventory. Recognized empty arrays remain valid. No PAIS appliance validation is claimed.
