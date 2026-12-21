@@ -152,6 +152,31 @@ def test_list_directpath_profiles_projects_and_filters(monkeypatch):
     assert vp.list_directpath_profiles(None, name="l40")["total"] == 1
 
 
+def test_list_directpath_profiles_sends_required_empty_filterspec(monkeypatch):
+    """pyVmomi 9.1 requires bindings.FilterSpec even for an unfiltered list."""
+    from pyVmomi import vim
+
+    calls: list[object] = []
+
+    def list_profiles(**kwargs):
+        if "filterSpec" not in kwargs:
+            raise TypeError('Required field "filterSpec" not provided (not @optional)')
+        filter_spec = kwargs["filterSpec"]
+        if filter_spec is None:
+            raise TypeError('Required field "filterSpec" not provided (not @optional)')
+        calls.append(filter_spec)
+        return [_dpp("1", "A100-DP")]
+
+    dppm = SimpleNamespace(ListDirectPathProfiles=list_profiles)
+    monkeypatch.setattr(vp, "get_content", lambda si: SimpleNamespace(directPathProfileManager=dppm))
+
+    out = vp.list_directpath_profiles(None)
+
+    assert out["total"] == 1 and out["items"][0]["name"] == "A100-DP"
+    assert len(calls) == 1
+    assert isinstance(calls[0], vim.DirectPathProfileManager.FilterSpec)
+
+
 def test_list_directpath_profiles_missing_manager_raises_teaching_error(monkeypatch):
     # vSphere 8.x — no DirectPathProfileManager. Must teach + route, not read as "no profiles".
     monkeypatch.setattr(vp, "get_content", lambda si: SimpleNamespace())
