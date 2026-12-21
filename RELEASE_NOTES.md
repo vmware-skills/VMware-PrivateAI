@@ -1,13 +1,17 @@
+## v2.5.5 (2026-12-21) — DirectPath SDK filter compatibility
+
+Pass an empty pyVmomi FilterSpec to ListDirectPathProfiles instead of None. Local regression:225 passed,1 skipped; independent SDK/targeted checks and exact-head CI passed. New final-package vCenter replay remains pending.
+
+中文：ListDirectPathProfiles传入空pyVmomi FilterSpec，修复None不被SDK接受的问题。本地225通过、1跳过，独立SDK/定点检查与准确head CI通过；最终包新vCenter复验待做。
+
+- Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
+- 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
+
 ## v2.5.4 (2026-11-19) — Compatible MCP result contracts
 
 Keep existing truncated/hint values and add next_offset. Requires vmware-policy>=1.26.0. Tool names, arguments, defaults and confirmation checks are unchanged.
 
 中文：保留旧 truncated/hint，只新增 next_offset。 依赖 vmware-policy>=1.26.0。工具名、参数、默认值和确认机制不变。
-
-## Unreleased
-
-- Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
-- 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
 
 ## v2.5.3 (2026-11-11) — Refuse unrecognized PAIS collection responses
 
