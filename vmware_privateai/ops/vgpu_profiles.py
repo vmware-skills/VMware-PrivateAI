@@ -145,7 +145,9 @@ def list_directpath_profiles(
             "DirectPath profiles need vCenter 9.0+ (DirectPathProfileManager is not present on "
             "this vCenter). Use list_vgpu_profiles for the vGPU profile catalog, which works on 8.x."
         )
-    infos = dppm.ListDirectPathProfiles(filterSpec=None) or []
+    infos = dppm.ListDirectPathProfiles(
+        filterSpec=vim.DirectPathProfileManager.FilterSpec()
+    ) or []
     profiles = [_project_directpath(i) for i in infos]
     profiles = [
         p for p in profiles if _matches(p["name"], name) and _matches(p["vendor"], vendor)
