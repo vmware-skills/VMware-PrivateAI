@@ -61,7 +61,7 @@ sizing does not switch a model provider or consume inference quota.
 | **Sizing & air-gap** | LLM GPU/storage sizing advisor, local pais.yml image inspector | 2 | 2 R |
 | **Access self-check** | account in use + whether it holds each tool's vSphere privileges (root folder) | 1 | 1 R |
 
-**20 [MCP](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md) tools (19 read / 1 write).** Reads are strictly non-destructive. The single write
+**[20 MCP tools](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md) (19 read / 1 write).** Reads are strictly non-destructive. The single write
 (`assign_vgpu`) previews its blast radius, refuses a powered-on VM, never powers a VM off itself, is
 double-confirmed at the CLI, and is audit-logged. Pre-flight the write with `validate_vgpu_profile`.
 
